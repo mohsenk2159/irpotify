@@ -101,8 +101,8 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className="icon-btn-circle"
             onClick={onBackToHome}
-            aria-label="بازگشت"
-            title="بازگشت"
+            aria-label={isFa ? 'بازگشت' : 'Back'}
+            title={isFa ? 'بازگشت' : 'Back'}
           >
             <Icon name="chevron-down" size={24} />
           </button>
@@ -142,13 +142,13 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
               {currentTrack.title}
             </h1>
             <p className="now-playing-artist-title">
-              {currentTrack.artist || 'هنرمند ناشناس'}
+              {currentTrack.artist || (isFa ? 'هنرمند ناشناس' : 'Unknown Artist')}
             </p>
           </div>
           <button
             className={`favorite-btn ${liked ? 'is-liked' : ''}`}
             onClick={() => toggleFavorite(currentTrack)}
-            aria-label={liked ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
+            aria-label={liked ? (isFa ? 'حذف از علاقه‌مندی‌ها' : 'Remove from favorites') : (isFa ? 'افزودن به علاقه‌مندی‌ها' : 'Add to favorites')}
           >
             <Icon name={liked ? 'heart-filled' : 'heart'} size={26} />
           </button>
@@ -190,8 +190,8 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className={`control-btn secondary-btn ${shuffle ? 'active' : ''}`}
             onClick={toggleShuffle}
-            aria-label="پخش تصادفی"
-            title="پخش تصادفی"
+            aria-label={isFa ? 'پخش تصادفی' : 'Shuffle'}
+            title={isFa ? 'پخش تصادفی' : 'Shuffle'}
           >
             <Icon name="shuffle" size={20} />
           </button>
@@ -200,8 +200,8 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className="control-btn primary-step-btn"
             onClick={previous}
-            aria-label="آهنگ قبلی"
-            title="آهنگ قبلی"
+            aria-label={isFa ? 'آهنگ قبلی' : 'Previous track'}
+            title={isFa ? 'آهنگ قبلی' : 'Previous track'}
           >
             <Icon name="skip-back" size={26} />
           </button>
@@ -210,7 +210,7 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className="main-play-btn"
             onClick={togglePlayPause}
-            aria-label={isPlaying ? 'توقف' : 'پخش'}
+            aria-label={isPlaying ? (isFa ? 'توقف' : 'Pause') : (isFa ? 'پخش' : 'Play')}
             disabled={isBuffering}
           >
             {isBuffering ? (
@@ -224,8 +224,8 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className="control-btn primary-step-btn"
             onClick={next}
-            aria-label="آهنگ بعدی"
-            title="آهنگ بعدی"
+            aria-label={isFa ? 'آهنگ بعدی' : 'Next track'}
+            title={isFa ? 'آهنگ بعدی' : 'Next track'}
           >
             <Icon name="skip-forward" size={26} />
           </button>
@@ -234,8 +234,8 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className={`control-btn secondary-btn ${repeatMode > 0 ? 'active' : ''}`}
             onClick={cycleRepeat}
-            aria-label="تکرار"
-            title="تکرار"
+            aria-label={isFa ? 'تکرار' : 'Repeat'}
+            title={isFa ? 'تکرار' : 'Repeat'}
           >
             <Icon name={repeatMode === 2 ? 'repeat-one' : 'repeat'} size={20} />
             {repeatMode === 2 && <span className="repeat-badge">1</span>}
@@ -247,7 +247,7 @@ export function NowPlayingPage({ onBackToHome, onBrowseTracks }: NowPlayingPageP
           <button
             className="vol-icon-btn"
             onClick={() => setVolume(volume > 0 ? 0 : 0.8)}
-            aria-label="صدا"
+            aria-label={isFa ? 'صدا' : 'Volume'}
           >
             <Icon name="volume" size={18} />
           </button>

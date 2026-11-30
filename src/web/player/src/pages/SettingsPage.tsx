@@ -56,7 +56,12 @@ export function SettingsPage() {
       const choice = await installPrompt.userChoice;
       if (choice.outcome === 'accepted') {
         setIsInstalled(true);
-        notify('اپلیکیشن با موفقیت روی دستگاه شما نصب شد', 'success');
+        notify(
+          language === 'fa'
+            ? 'اپلیکیشن با موفقیت روی دستگاه شما نصب شد'
+            : 'Application installed on your device successfully',
+          'success'
+        );
         setShowInstallModal(false);
       }
       setInstallPrompt(null);
@@ -116,10 +121,12 @@ export function SettingsPage() {
           <ThreeDIcon name="user" size={54} />
         </div>
         <div className="profile-details">
-          <h2 className="profile-name">{user?.displayName || 'کاربر گرامی'}</h2>
+          <h2 className="profile-name">{user?.displayName || (language === 'fa' ? 'کاربر گرامی' : 'Valued User')}</h2>
           <span className="profile-email">{user?.email}</span>
           <span className="profile-role-badge">
-            {user?.role === 'Administrator' ? '👑 مدیر ارشد' : '🎧 شنونده'}
+            {user?.role === 'Administrator'
+              ? (language === 'fa' ? '👑 مدیر ارشد' : '👑 Administrator')
+              : (language === 'fa' ? '🎧 شنونده' : '🎧 Listener')}
           </span>
         </div>
         <button
@@ -138,14 +145,18 @@ export function SettingsPage() {
             <ThreeDIcon name="lightning" size={38} />
           </div>
           <div className="pwa-info">
-            <h3 className="pwa-title">نصب وب‌اپلیکیشن روی صفحه اصلی</h3>
+            <h3 className="pwa-title">
+              {language === 'fa' ? 'نصب وب‌اپلیکیشن روی صفحه اصلی' : 'Install Web App to Home Screen'}
+            </h3>
             <p className="pwa-desc">
-              برای دسترسی سریع، آیکون اختصاصی و تجربه تمام‌صفحه بدون نوار مرورگر، اپلیکیشن را نصب کنید.
+              {language === 'fa'
+                ? 'برای دسترسی سریع، آیکون اختصاصی و تجربه تمام‌صفحه بدون نوار مرورگر، اپلیکیشن را نصب کنید.'
+                : 'Install the app for quick access, a dedicated icon, and a full-screen experience without browser bars.'}
             </p>
           </div>
           <button className="btn-primary install-action-btn" onClick={handleInstallClick}>
             <Icon name="arrow-down" size={16} />
-            <span>نصب اپ</span>
+            <span>{language === 'fa' ? 'نصب اپ' : 'Install App'}</span>
           </button>
         </section>
       )}
@@ -248,26 +259,26 @@ export function SettingsPage() {
       >
         <form onSubmit={handleChangePassword} className="modal-form">
           <div className="form-group">
-            <label className="form-label">رمز عبور جدید</label>
+            <label className="form-label">{language === 'fa' ? 'رمز عبور جدید' : 'New Password'}</label>
             <input
               type="password"
               className="form-input"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="حداقل ۶ کاراکتر"
+              placeholder={language === 'fa' ? 'حداقل ۶ کاراکتر' : 'At least 6 characters'}
               required
               minLength={6}
             />
           </div>
 
           <div className="form-group">
-            <label className="form-label">تکرار رمز عبور جدید</label>
+            <label className="form-label">{language === 'fa' ? 'تکرار رمز عبور جدید' : 'Confirm New Password'}</label>
             <input
               type="password"
               className="form-input"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="تکرار رمز عبور"
+              placeholder={language === 'fa' ? 'تکرار رمز عبور' : 'Confirm password'}
               required
               minLength={6}
             />
@@ -286,7 +297,7 @@ export function SettingsPage() {
               className="btn-primary"
               disabled={isChangingPassword}
             >
-              {isChangingPassword ? 'در حال ذخیره…' : t('action.save')}
+              {isChangingPassword ? (language === 'fa' ? 'در حال ذخیره…' : 'Saving…') : t('action.save')}
             </button>
           </div>
         </form>
@@ -324,7 +335,7 @@ export function SettingsPage() {
       <Modal
         isOpen={showInstallModal}
         onClose={() => setShowInstallModal(false)}
-        title="نصب اپلیکیشن irpotify"
+        title={language === 'fa' ? 'نصب اپلیکیشن irpotify' : 'Install irpotify App'}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '0.25rem 0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
@@ -332,13 +343,13 @@ export function SettingsPage() {
             <div>
               <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc' }}>
                 {isAndroid
-                  ? '📱 گوشی شما: اندروید (Android)'
+                  ? (language === 'fa' ? '📱 گوشی شما: اندروید (Android)' : '📱 Your device: Android')
                   : isIOS
-                  ? '🍏 گوشی شما: آیفون / آیپد (iOS)'
-                  : '💻 سیستم شما: رایانه ویندوز / دسکتاپ'}
+                  ? (language === 'fa' ? '🍏 گوشی شما: آیفون / آیپد (iOS)' : '🍏 Your device: iPhone / iPad (iOS)')
+                  : (language === 'fa' ? '💻 سیستم شما: رایانه ویندوز / دسکتاپ' : '💻 Your device: Windows / Desktop')}
               </h4>
               <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
-                راهنمای نصب متناسب با سیستم‌عامل دستگاه شما
+                {language === 'fa' ? 'راهنمای نصب متناسب با سیستم‌عامل دستگاه شما' : 'Installation guide tailored to your operating system'}
               </p>
             </div>
           </div>
@@ -348,10 +359,12 @@ export function SettingsPage() {
             <div style={{ background: 'rgba(34, 197, 94, 0.08)', border: '1px solid rgba(34, 197, 94, 0.25)', borderRadius: '10px', padding: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontWeight: 700, color: '#4ade80' }}>
                 <ThreeDIcon name="lightning" size={20} />
-                <span>۱. دانلود مستقیم اپلیکیشن اندروید (پیشنهادی)</span>
+                <span>{language === 'fa' ? '۱. دانلود مستقیم اپلیکیشن اندروید (پیشنهادی)' : '1. Direct Android App Download (Recommended)'}</span>
               </div>
               <p style={{ margin: '0 0 0.85rem', fontSize: '0.86rem', lineHeight: 1.5, color: '#e2e8f0' }}>
-                نسخه بومی اندروید دارای پخش پیوسته در پس‌زمینه (حتی در حالت خاموشی صفحه)، کنترلر در قفل صفحه و کار با دکمه‌های هندزفری است.
+                {language === 'fa'
+                  ? 'نسخه بومی اندروید دارای پخش پیوسته در پس‌زمینه (حتی در حالت خاموشی صفحه)، کنترلر در قفل صفحه و کار با دکمه‌های هندزفری است.'
+                  : 'The native Android app supports continuous background playback (even with the screen off), lock-screen controls, and headset buttons.'}
               </p>
               <a
                 href="https://github.com/mohsenk2159/irpotify/releases/download/v1.0.0/irpotify-android.apk"
@@ -361,15 +374,23 @@ export function SettingsPage() {
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', width: '100%', textDecoration: 'none', padding: '0.75rem' }}
               >
                 <Icon name="arrow-down" size={16} />
-                <span>دانلود مستقیم فایل irpotify-android.apk (4.9 MB)</span>
+                <span>
+                  {language === 'fa'
+                    ? 'دانلود مستقیم فایل irpotify-android.apk (4.9 MB)'
+                    : 'Download irpotify-android.apk (4.9 MB)'}
+                </span>
               </a>
 
               <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.86rem', color: '#cbd5e1', marginBottom: '0.35rem' }}>
-                  ۲. یا نصب به عنوان وب‌اپلیکیشن (PWA):
+                  {language === 'fa' ? '۲. یا نصب به عنوان وب‌اپلیکیشن (PWA):' : '2. Or install as a Web App (PWA):'}
                 </div>
                 <p style={{ margin: '0 0 0.65rem', fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5 }}>
-                  در منوی سه‌نقطه بالای مرورگر کروم، گزینه <strong>«افزودن به صفحه اصلی» (Add to Home screen)</strong> یا <strong>«نصب برنامه»</strong> را انتخاب کنید.
+                  {language === 'fa' ? (
+                    <>در منوی سه‌نقطه بالای مرورگر کروم، گزینه <strong>«افزودن به صفحه اصلی» (Add to Home screen)</strong> یا <strong>«نصب برنامه»</strong> را انتخاب کنید.</>
+                  ) : (
+                    <>From your browser&apos;s menu, select <strong>&ldquo;Add to Home screen&rdquo;</strong> or <strong>&ldquo;Install app&rdquo;</strong>.</>
+                  )}
                 </p>
                 {installPrompt && (
                   <button
@@ -377,7 +398,7 @@ export function SettingsPage() {
                     style={{ width: '100%', padding: '0.6rem' }}
                     onClick={handlePwaDirectInstall}
                   >
-                    نصب خودکار وب‌اپ در صفحه اصلی
+                    {language === 'fa' ? 'نصب خودکار وب‌اپ در صفحه اصلی' : 'Install Web App to Home Screen'}
                   </button>
                 )}
               </div>
@@ -389,18 +410,34 @@ export function SettingsPage() {
             <div style={{ background: 'rgba(168, 85, 247, 0.08)', border: '1px solid rgba(168, 85, 247, 0.25)', borderRadius: '10px', padding: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontWeight: 700, color: '#c084fc' }}>
                 <ThreeDIcon name="lightning" size={20} />
-                <span>نصب در آیفون و آیپد (Apple iOS)</span>
+                <span>{language === 'fa' ? 'نصب در آیفون و آیپد (Apple iOS)' : 'Install on iPhone & iPad (Apple iOS)'}</span>
               </div>
               <p style={{ margin: '0 0 0.65rem', fontSize: '0.85rem', color: '#e2e8f0' }}>
-                برای نصب برنامه در آیفون کافیست مراحل ساده زیر را در مرورگر <strong>Safari</strong> انجام دهید:
+                {language === 'fa' ? (
+                  <>برای نصب برنامه در آیفون کافیست مراحل ساده زیر را در مرورگر <strong>Safari</strong> انجام دهید:</>
+                ) : (
+                  <>To install on iPhone, follow these steps in <strong>Safari</strong>:</>
+                )}
               </p>
-              <ol style={{ margin: 0, paddingRight: '1.25rem', fontSize: '0.85rem', lineHeight: 1.6, color: '#cbd5e1' }}>
-                <li>در پایین صفحه Safari روی دکمه <strong>Share</strong> (مربع با علامت فلش رو به بالا) بزنید.</li>
-                <li>در لیست به پایین رفته و گزینه <strong>Add to Home Screen (افزودن به صفحه اصلی)</strong> را انتخاب کنید.</li>
-                <li>در گوشه بالا دکمه <strong>Add</strong> را لمس کنید.</li>
+              <ol style={{ margin: 0, paddingRight: language === 'fa' ? '1.25rem' : 0, paddingLeft: language === 'fa' ? 0 : '1.25rem', fontSize: '0.85rem', lineHeight: 1.6, color: '#cbd5e1' }}>
+                {language === 'fa' ? (
+                  <>
+                    <li>در پایین صفحه Safari روی دکمه <strong>Share</strong> (مربع با علامت فلش رو به بالا) بزنید.</li>
+                    <li>در لیست به پایین رفته و گزینه <strong>Add to Home Screen (افزودن به صفحه اصلی)</strong> را انتخاب کنید.</li>
+                    <li>در گوشه بالا دکمه <strong>Add</strong> را لمس کنید.</li>
+                  </>
+                ) : (
+                  <>
+                    <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+                    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                    <li>Tap <strong>Add</strong> in the top-right corner.</li>
+                  </>
+                )}
               </ol>
               <p style={{ margin: '0.65rem 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
-                آیکون برنامه روی صفحه آیفون قرار گرفته و به صورت تمام‌صفحه بدون نوار مرورگر اجرا می‌شود.
+                {language === 'fa'
+                  ? 'آیکون برنامه روی صفحه آیفون قرار گرفته و به صورت تمام‌صفحه بدون نوار مرورگر اجرا می‌شود.'
+                  : 'The app icon will appear on your home screen and launch in full-screen mode.'}
               </p>
             </div>
           )}
@@ -410,10 +447,12 @@ export function SettingsPage() {
             <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '10px', padding: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', fontWeight: 700, color: '#38bdf8' }}>
                 <ThreeDIcon name="lightning" size={20} />
-                <span>دانلود نرم‌افزار دسکتاپ ویندوز</span>
+                <span>{language === 'fa' ? 'دانلود نرم‌افزار دسکتاپ ویندوز' : 'Download Windows Desktop App'}</span>
               </div>
               <p style={{ margin: '0 0 0.85rem', fontSize: '0.86rem', lineHeight: 1.5, color: '#e2e8f0' }}>
-                نرم‌افزار رسمی ویندوز دارای موتور صوتی اختصاصی LibVLC با کیفیت فوق‌العاده بالا و شورت‌کات دسکتاپ است.
+                {language === 'fa'
+                  ? 'نرم‌افزار رسمی ویندوز دارای موتور صوتی اختصاصی LibVLC با کیفیت فوق‌العاده بالا و شورت‌کات دسکتاپ است.'
+                  : 'The official Windows desktop app features a dedicated LibVLC audio engine for high-quality playback and desktop shortcuts.'}
               </p>
               <a
                 href="https://github.com/mohsenk2159/irpotify/releases/download/v1.0.0/irpotify-player-win-x64-1.0.0-setup.exe"
@@ -423,7 +462,7 @@ export function SettingsPage() {
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', width: '100%', textDecoration: 'none', padding: '0.75rem' }}
               >
                 <Icon name="arrow-down" size={16} />
-                <span>دانلود نسخه رسمی ویندوز (Setup EXE)</span>
+                <span>{language === 'fa' ? 'دانلود نسخه رسمی ویندوز (Setup EXE)' : 'Download Windows Setup (EXE)'}</span>
               </a>
               {installPrompt && (
                 <button
@@ -431,14 +470,16 @@ export function SettingsPage() {
                   style={{ width: '100%', marginTop: '0.75rem', padding: '0.6rem' }}
                   onClick={handlePwaDirectInstall}
                 >
-                  نصب به عنوان وب‌اپلیکیشن دسکتاپ
+                  {language === 'fa' ? 'نصب به عنوان وب‌اپلیکیشن دسکتاپ' : 'Install as Desktop Web App'}
                 </button>
               )}
             </div>
           )}
 
           <p style={{ margin: 0, fontSize: '0.78rem', color: '#64748b', lineHeight: 1.4, fontStyle: 'italic' }}>
-            نکته فنی: در اتصالات بر پایه IP مستقیم (پروتکل HTTP)، مرورگر کروم اجازه نصب مستقیم وب‌اپ PWA را محدود می‌کند؛ در صورت مشاهده خطای مرورگر، حتماً از گزینه دانلود مستقیم APK اندروید استفاده نمایید.
+            {language === 'fa'
+              ? 'نکته فنی: در اتصالات بر پایه IP مستقیم (پروتکل HTTP)، مرورگر کروم اجازه نصب مستقیم وب‌اپ PWA را محدود می‌کند؛ در صورت مشاهده خطای مرورگر، حتماً از گزینه دانلود مستقیم APK اندروید استفاده نمایید.'
+              : 'Technical note: Over direct IP (HTTP), Chrome restricts direct PWA installation. If you encounter browser restrictions, use the direct Android APK download instead.'}
           </p>
         </div>
       </Modal>

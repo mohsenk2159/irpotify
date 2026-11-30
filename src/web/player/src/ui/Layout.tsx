@@ -113,7 +113,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
 
       {/* Desktop Body Wrapper (Left Library Sidebar + Main Content) */}
       <div className="spotify-workspace-body">
-        <aside className="spotify-desktop-sidebar" aria-label="کتابخانه شما">
+        <aside className="spotify-desktop-sidebar" aria-label={isFa ? 'کتابخانه شما' : 'Your Library'}>
           <div className="spotify-sidebar-header">
             <button
               className="spotify-sidebar-title-btn"
@@ -209,7 +209,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               <button
                 className={`spotify-bar-icon-btn ${liked ? 'liked' : ''}`}
                 onClick={() => void toggleFavorite(currentTrack)}
-                aria-label="پسندیدن"
+                aria-label={isFa ? 'پسندیدن' : 'Favorite'}
               >
                 <Icon name={liked ? 'heart-filled' : 'heart'} size={18} />
               </button>
@@ -226,8 +226,8 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className={`spotify-bar-icon-btn ${shuffle ? 'active' : ''}`}
               onClick={toggleShuffle}
               disabled={!currentTrack}
-              aria-label="پخش تصادفی"
-              title="پخش تصادفی"
+              aria-label={isFa ? 'پخش تصادفی' : 'Shuffle'}
+              title={isFa ? 'پخش تصادفی' : 'Shuffle'}
             >
               <Icon name="shuffle" size={16} />
             </button>
@@ -235,8 +235,8 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className="spotify-bar-icon-btn"
               onClick={previous}
               disabled={!currentTrack}
-              aria-label="قبلی"
-              title="قبلی"
+              aria-label={isFa ? 'قبلی' : 'Previous'}
+              title={isFa ? 'قبلی' : 'Previous'}
             >
               <Icon name="skip-back" size={18} />
             </button>
@@ -244,7 +244,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className="spotify-bar-play-btn"
               onClick={togglePlayPause}
               disabled={!currentTrack || isBuffering}
-              aria-label={isPlaying ? 'توقف' : 'پخش'}
+              aria-label={isPlaying ? (isFa ? 'توقف' : 'Pause') : (isFa ? 'پخش' : 'Play')}
             >
               {isBuffering ? (
                 <div className="btn-spinner mini" />
@@ -256,8 +256,8 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className="spotify-bar-icon-btn"
               onClick={next}
               disabled={!currentTrack}
-              aria-label="بعدی"
-              title="بعدی"
+              aria-label={isFa ? 'بعدی' : 'Next'}
+              title={isFa ? 'بعدی' : 'Next'}
             >
               <Icon name="skip-forward" size={18} />
             </button>
@@ -265,8 +265,8 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className={`spotify-bar-icon-btn ${repeatMode > 0 ? 'active' : ''}`}
               onClick={cycleRepeat}
               disabled={!currentTrack}
-              aria-label="تکرار"
-              title="تکرار"
+              aria-label={isFa ? 'تکرار' : 'Repeat'}
+              title={isFa ? 'تکرار' : 'Repeat'}
             >
               <Icon name={repeatMode === 2 ? 'repeat-one' : 'repeat'} size={16} />
             </button>
@@ -282,7 +282,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               value={Math.min(position, duration || 100)}
               disabled={!currentTrack}
               onChange={(e) => seekTo(Number(e.target.value))}
-              aria-label="پیشرفت پخش"
+              aria-label={isFa ? 'پیشرفت پخش' : 'Playback progress'}
             />
             <span className="spotify-bar-time">{formatTime(duration)}</span>
           </div>
@@ -293,16 +293,16 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
           <button
             className={`spotify-bar-icon-btn ${isNowPlayingTab ? 'active' : ''}`}
             onClick={() => onSelectTab(isNowPlayingTab ? 'home' : 'nowPlaying')}
-            aria-label="نمای در حال پخش"
-            title="نمای در حال پخش و صف پخش"
+            aria-label={isFa ? 'نمای در حال پخش' : 'Now Playing view'}
+            title={isFa ? 'نمای در حال پخش و صف پخش' : 'Now Playing & Queue'}
           >
             <Icon name="list-music" size={18} />
           </button>
           <button
             className="spotify-bar-icon-btn"
             onClick={() => setVolume(volume > 0 ? 0 : 1)}
-            aria-label="صدا"
-            title="قطع / وصل صدا"
+            aria-label={isFa ? 'صدا' : 'Volume'}
+            title={isFa ? 'قطع / وصل صدا' : 'Mute / Unmute'}
           >
             <Icon name="volume" size={18} />
           </button>
@@ -314,7 +314,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
             step={0.02}
             value={volume}
             onChange={(e) => setVolume(Number(e.target.value))}
-            aria-label="تنظیم صدا"
+            aria-label={isFa ? 'تنظیم صدا' : 'Adjust volume'}
           />
         </div>
       </footer>
@@ -325,7 +325,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
           className="floating-mini-player"
           onClick={() => onSelectTab('nowPlaying')}
           role="region"
-          aria-label="پخش‌کننده شناور"
+          aria-label={isFa ? 'پخش‌کننده شناور' : 'Mini player'}
         >
           <div className="mini-player-artwork-box">
             <Artwork
@@ -343,7 +343,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
               className="mini-action-btn"
               onClick={togglePlayPause}
               disabled={isBuffering}
-              aria-label={isPlaying ? 'توقف' : 'پخش'}
+              aria-label={isPlaying ? (isFa ? 'توقف' : 'Pause') : (isFa ? 'پخش' : 'Play')}
             >
               {isBuffering ? (
                 <div className="btn-spinner mini" />
@@ -354,7 +354,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
             <button
               className="mini-action-btn"
               onClick={next}
-              aria-label="آهنگ بعدی"
+              aria-label={isFa ? 'آهنگ بعدی' : 'Next track'}
             >
               <Icon name="skip-forward" size={20} />
             </button>
@@ -363,7 +363,7 @@ export function Layout({ activeTab, onSelectTab, children }: LayoutProps) {
       )}
 
       {/* 5-Item Bottom Navigation Bar */}
-      <nav className="mobile-bottom-nav" aria-label="ناوبری اصلی">
+      <nav className="mobile-bottom-nav" aria-label={isFa ? 'ناوبری اصلی' : 'Main navigation'}>
         {/* 1. Home */}
         <button
           className={`nav-tab-btn ${activeTab === 'home' ? 'active' : ''}`}

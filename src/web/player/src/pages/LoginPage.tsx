@@ -62,7 +62,7 @@ export function LoginPage() {
   const submitPairingCode = async (rawPayload: string) => {
     const code = extractPairingCode(rawPayload);
     if (!code) {
-      setError('کد QR یا کد جفت‌سازی معتبر نیست.');
+      setError(language === 'fa' ? 'کد QR یا کد جفت‌سازی معتبر نیست.' : 'Invalid QR or pairing code.');
       return;
     }
     setError(null);
@@ -70,7 +70,11 @@ export function LoginPage() {
     try {
       await loginWithPairing(code, 'irpotify Player WebApp (QR)', rememberMe);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'کد QR نامعتبر یا منقضی شده است.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : (language === 'fa' ? 'کد QR نامعتبر یا منقضی شده است.' : 'Invalid or expired QR code.')
+      );
     } finally {
       setLoading(false);
     }
@@ -79,7 +83,11 @@ export function LoginPage() {
   const startCameraScan = async () => {
     setError(null);
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError('مرورگر شما از دوربین پشتیبانی نمی‌کند. از آپلود تصویر QR یا وارد کردن کد استفاده کنید.');
+      setError(
+        language === 'fa'
+          ? 'مرورگر شما از دوربین پشتیبانی نمی‌کند. از آپلود تصویر QR یا وارد کردن کد استفاده کنید.'
+          : 'Your browser does not support camera access. Upload a QR image or enter the code instead.'
+      );
       return;
     }
     try {
@@ -95,7 +103,11 @@ export function LoginPage() {
         }
       });
     } catch {
-      setError('دسترسی به دوربین رد شد یا دوربین متصل نیست.');
+      setError(
+        language === 'fa'
+          ? 'دسترسی به دوربین رد شد یا دوربین متصل نیست.'
+          : 'Camera access was denied or no camera is connected.'
+      );
       stopCamera();
     }
   };
@@ -152,7 +164,7 @@ export function LoginPage() {
         if (decoded?.data) {
           void submitPairingCode(decoded.data);
         } else {
-          setError('کد QR در تصویر انتخاب‌شده شناسایی نشد.');
+          setError(language === 'fa' ? 'کد QR در تصویر انتخاب‌شده شناسایی نشد.' : 'No QR code detected in the selected image.');
         }
       };
       img.src = String(reader.result);
@@ -268,7 +280,7 @@ export function LoginPage() {
             }}
           >
             <Icon name="shield" size={16} />
-            <span>رمز عبور</span>
+            <span>{language === 'fa' ? 'رمز عبور' : 'Password'}</span>
           </button>
           <button
             type="button"
@@ -280,7 +292,7 @@ export function LoginPage() {
             }}
           >
             <Icon name="qr" size={16} />
-            <span>ورود با QR Code</span>
+            <span>{language === 'fa' ? 'ورود با QR Code' : 'Sign in with QR'}</span>
           </button>
         </div>
 
@@ -295,7 +307,7 @@ export function LoginPage() {
                   onClick={stopCamera}
                   style={{ width: '100%', marginTop: 8, justifyContent: 'center' }}
                 >
-                  توقف دوربین
+                  {language === 'fa' ? 'توقف دوربین' : 'Stop Camera'}
                 </button>
               </div>
             ) : (
@@ -307,7 +319,7 @@ export function LoginPage() {
                   style={{ justifyContent: 'center', padding: '12px 10px', fontSize: 13 }}
                 >
                   <Icon name="qr" size={18} />
-                  <span>اسکن با دوربین</span>
+                  <span>{language === 'fa' ? 'اسکن با دوربین' : 'Scan with Camera'}</span>
                 </button>
                 <button
                   type="button"
@@ -316,7 +328,7 @@ export function LoginPage() {
                   style={{ justifyContent: 'center', padding: '12px 10px', fontSize: 13 }}
                 >
                   <Icon name="upload" size={18} />
-                  <span>انتخاب عکس QR</span>
+                  <span>{language === 'fa' ? 'انتخاب عکس QR' : 'Upload QR Image'}</span>
                 </button>
                 <input
                   ref={fileInputRef}
@@ -330,13 +342,13 @@ export function LoginPage() {
 
             <div className="form-group" style={{ marginTop: 4 }}>
               <label className="form-label" htmlFor="player-qr-code">
-                یا کد جفت‌سازی / متن QR را وارد کنید
+                {language === 'fa' ? 'یا کد جفت‌سازی / متن QR را وارد کنید' : 'Or enter pairing code / QR text'}
               </label>
               <input
                 id="player-qr-code"
                 type="text"
                 className="form-input"
-                placeholder="کد QR دریافت‌شده از مدیر..."
+                placeholder={language === 'fa' ? 'کد QR دریافت‌شده از مدیر...' : 'Pairing code from admin...'}
                 value={qrInput}
                 onChange={(e) => setQrInput(e.target.value)}
                 dir="ltr"
@@ -352,10 +364,10 @@ export function LoginPage() {
               {loading ? (
                 <>
                   <div className="btn-spinner" />
-                  <span>در حال اتصال...</span>
+                  <span>{language === 'fa' ? 'در حال اتصال...' : 'Connecting...'}</span>
                 </>
               ) : (
-                <span>ورود سریع با کد</span>
+                <span>{language === 'fa' ? 'ورود سریع با کد' : 'Quick Sign In'}</span>
               )}
             </button>
           </div>
@@ -399,8 +411,8 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'}
-                title={showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'}
+                aria-label={showPassword ? (language === 'fa' ? 'پنهان کردن رمز' : 'Hide password') : (language === 'fa' ? 'نمایش رمز' : 'Show password')}
+                title={showPassword ? (language === 'fa' ? 'پنهان کردن رمز' : 'Hide password') : (language === 'fa' ? 'نمایش رمز' : 'Show password')}
                 style={{
                   position: 'absolute',
                   right: 10,

@@ -181,11 +181,14 @@ export function HomePage({
     onSuccess: (_, variables) => {
       void queryClient.invalidateQueries({ queryKey: ['playlist', variables.playlistId] });
       void queryClient.invalidateQueries({ queryKey: ['playlists'] });
-      notify(`آهنگ با موفقیت به «${variables.playlistName}» اضافه شد`, 'success');
+      notify(
+        isFa ? `آهنگ با موفقیت به «${variables.playlistName}» اضافه شد` : `Added track to "${variables.playlistName}"`,
+        'success',
+      );
       setPlaylistModalTrack(null);
     },
     onError: () => {
-      notify('خطا در افزودن آهنگ به لیست پخش', 'error');
+      notify(isFa ? 'خطا در افزودن آهنگ به لیست پخش' : 'Failed to add track to playlist', 'error');
     },
   });
 
@@ -229,7 +232,7 @@ export function HomePage({
               <h2 className="inhome-hero-title">{album.title}</h2>
               <p className="inhome-hero-sub">
                 {album.albumArtist || album.artistName || '—'}
-                {album.year ? (isFa ? ` • سال ${album.year}` : ` • ${album.year}`) : ''} • {albumTracks.length} {isFa ? 'قطعه' : 'tracks'}
+                {album.year ? ` • ${album.year}` : ''} • {albumTracks.length} {isFa ? 'قطعه' : 'tracks'}
               </p>
             </div>
           </div>
@@ -282,7 +285,7 @@ export function HomePage({
         <div className="inhome-detail-view">
           <div className="inhome-back-bar">
             <button type="button" className="btn-back" onClick={handleBack}>
-              ← بازگشت به خواننده‌ها
+              {isFa ? '← بازگشت به خواننده‌ها' : '← Back to Artists'}
             </button>
           </div>
 
@@ -291,10 +294,11 @@ export function HomePage({
               <Artwork url={artist.artworkUrl} size={120} />
             </div>
             <div className="inhome-hero-meta">
-              <span className="inhome-hero-tag">خواننده / هنرمند</span>
+              <span className="inhome-hero-tag">{isFa ? 'خواننده / هنرمند' : 'Artist'}</span>
               <h2 className="inhome-hero-title">{artist.name}</h2>
               <p className="inhome-hero-sub">
-                {artistAlbums.length} آلبوم {artistTracks.length > 0 ? `• ${artistTracks.length} قطعه` : ''}
+                {artistAlbums.length} {isFa ? 'آلبوم' : 'albums'}{' '}
+                {artistTracks.length > 0 ? `• ${artistTracks.length} ${isFa ? 'قطعه' : 'tracks'}` : ''}
               </p>
               {artist.biography && (
                 <p style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4, lineHeight: 1.4 }}>
@@ -307,11 +311,11 @@ export function HomePage({
           {/* Albums of this Artist */}
           <section className="spotify-section">
             <div className="spotify-section-header">
-              <h3 className="spotify-section-title">آلبوم‌های این خواننده</h3>
+              <h3 className="spotify-section-title">{isFa ? 'آلبوم‌های این خواننده' : 'Albums'}</h3>
             </div>
             {artistAlbums.length === 0 ? (
               <p style={{ color: '#94a3b8', fontSize: 13, margin: 0 }}>
-                هیچ آلبومی برای این خواننده ثبت نشده است.
+                {isFa ? 'هیچ آلبومی برای این خواننده ثبت نشده است.' : 'No albums found for this artist.'}
               </p>
             ) : (
               <div className="spotify-albums-grid">
@@ -324,7 +328,7 @@ export function HomePage({
                     <Artwork url={null} size={150} />
                     <span className="spotify-card-title">{alb.title}</span>
                     <span className="spotify-card-subtitle">
-                      {alb.year ? `سال ${alb.year}` : ''} • {alb.trackCount} قطعه
+                      {alb.year ? `${alb.year}` : ''} • {alb.trackCount} {isFa ? 'قطعه' : 'tracks'}
                     </span>
                   </div>
                 ))}
@@ -336,7 +340,7 @@ export function HomePage({
           {artistTracks.length > 0 && (
             <section className="spotify-section">
               <div className="spotify-section-header">
-                <h3 className="spotify-section-title">قطعات این خواننده</h3>
+                <h3 className="spotify-section-title">{isFa ? 'قطعات این خواننده' : 'Tracks'}</h3>
               </div>
               <div className="spotify-track-list">
                 {artistTracks.map((track, idx) => (
@@ -436,7 +440,7 @@ export function HomePage({
                 <div className="spotify-quick-art liked-art">
                   <ThreeDIcon type="heart" size={28} />
                 </div>
-                <span className="spotify-quick-title">{t('home.likedTracks')}</span>
+                <span className="spotify-quick-title">{t('library.likedSongs')}</span>
                 <button
                   type="button"
                   className="spotify-quick-play"
@@ -492,7 +496,7 @@ export function HomePage({
                       <button
                         type="button"
                         className={`spotify-card-play-btn${currentTrack?.id === track.id && isPlaying ? ' is-playing' : ''}`}
-                        aria-label="پخش"
+                        aria-label={isFa ? 'پخش' : 'Play'}
                       >
                         {currentTrack?.id === track.id && isPlaying ? '⏸' : '▶'}
                       </button>
@@ -523,7 +527,7 @@ export function HomePage({
                       <button
                         type="button"
                         className="spotify-card-play-btn"
-                        aria-label="مشاهده آلبوم"
+                        aria-label={isFa ? 'مشاهده آلبوم' : 'Open album'}
                       >
                         ▶
                       </button>
@@ -594,7 +598,11 @@ export function HomePage({
               <div className="spotify-empty-state">
                 <ThreeDIcon type="mic" size={60} />
                 <h3>{isFa ? 'هنرمندی یافت نشد' : 'No artists found'}</h3>
-                <p>{isFa ? 'پس از بارگذاری فایل‌ها، اطلاعات خواننده‌ها به‌صورت خودکار در اینجا قرار می‌گیرد.' : 'Artists will appear here once tracks are uploaded.'}</p>
+                <p>
+                  {isFa
+                    ? 'پس از بارگذاری فایل‌ها، اطلاعات خواننده‌ها به‌صورت خودکار در اینجا قرار می‌گیرد.'
+                    : 'Artists will appear here automatically after tracks are uploaded.'}
+                </p>
               </div>
             ) : (
               <div className="spotify-artists-grid">
@@ -608,7 +616,7 @@ export function HomePage({
                       {artist.artworkUrl ? (
                         <img src={artist.artworkUrl} alt={artist.name} />
                       ) : (
-                        <span style={{ fontSize: 28, fontWeight: 800, color: '#10b981' }}>
+                        <span style={{ fontSize: 28, fontWeight: 800, color: '#1db954' }}>
                           {artist.name.slice(0, 1).toUpperCase()}
                         </span>
                       )}
@@ -630,7 +638,7 @@ export function HomePage({
                 <div>
                   <h2 className="spotify-section-title">{isFa ? '🎵 آهنگ‌های متفرقه / بدون خواننده' : '🎵 Tracks Without Artist'}</h2>
                   <p style={{ margin: '4px 0 0', fontSize: 12, color: '#94a3b8' }}>
-                    {isFa ? 'قطعاتی که برچسب خواننده ندارند یا خواننده آن‌ها نامشخص است' : 'Tracks with missing or unknown artist metadata'}
+                    {isFa ? 'قطعاتی که برچسب خواننده ندارند یا خواننده آن‌ها نامشخص است' : 'Tracks with no assigned artist tag'}
                   </p>
                 </div>
                 <span style={{ fontSize: 13, color: '#94a3b8' }}>
@@ -681,7 +689,11 @@ export function HomePage({
             <div className="spotify-empty-state">
               <ThreeDIcon type="heart" size={60} />
               <h3>{isFa ? 'هنوز آهنگی را لایک نکرده‌اید' : 'No liked songs yet'}</h3>
-              <p>{isFa ? 'هر آهنگی که دوست دارید را با دکمه قلب ذخیره کنید تا اینجا ظاهر شود.' : 'Tap the heart icon on any song to save it here.'}</p>
+              <p>
+                {isFa
+                  ? 'هر آهنگی که دوست دارید را با دکمه قلب ذخیره کنید تا اینجا ظاهر شود.'
+                  : 'Tap the heart icon on any track to save it here.'}
+              </p>
             </div>
           ) : (
             <div className="spotify-track-list">
@@ -739,13 +751,17 @@ export function HomePage({
             </div>
 
             <p style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 10 }}>
-              {isFa ? 'انتخاب لیست پخش شخصی برای افزودن این آهنگ:' : 'Choose a personal playlist:'}
+              {isFa ? 'انتخاب لیست پخش شخصی برای افزودن این آهنگ:' : 'Select a personal playlist:'}
             </p>
 
             {userPlaylists.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '20px 0', color: '#94a3b8' }}>
-                <p style={{ margin: 0, fontSize: 13 }}>{isFa ? 'هنوز لیست پخشی ایجاد نکرده‌اید.' : 'No playlists created yet.'}</p>
-                <p style={{ margin: '4px 0 0', fontSize: 12 }}>{isFa ? 'از بخش «کتابخانه» یک لیست پخش جدید بسازید.' : 'Create one in the Library tab.'}</p>
+                <p style={{ margin: 0, fontSize: 13 }}>
+                  {isFa ? 'هنوز لیست پخشی ایجاد نکرده‌اید.' : 'You have not created any playlists yet.'}
+                </p>
+                <p style={{ margin: '4px 0 0', fontSize: 12 }}>
+                  {isFa ? 'از بخش «کتابخانه» یک لیست پخش جدید بسازید.' : 'Create a new playlist from the Library tab.'}
+                </p>
               </div>
             ) : (
               <div className="playlist-select-list">
@@ -763,12 +779,14 @@ export function HomePage({
                   >
                     <div className="playlist-select-info">
                       <span className="playlist-select-name">{pl.name}</span>
-                      <span className="playlist-select-count">{pl.trackCount} {isFa ? 'قطعه' : 'tracks'}</span>
+                      <span className="playlist-select-count">
+                        {pl.trackCount} {isFa ? 'قطعه' : 'tracks'}
+                      </span>
                     </div>
                     <button
                       type="button"
                       className="btn-add-circle"
-                      title={isFa ? 'افزودن به این لیست' : 'Add to this playlist'}
+                      title={isFa ? 'افزودن به این لیست' : 'Add to playlist'}
                       style={{ pointerEvents: 'none' }}
                     >
                       +
@@ -803,6 +821,8 @@ export function TrackListItem({
   onAddToPlaylist?: () => void;
   index?: number;
 }) {
+  const { language } = useUi();
+  const isFa = language === 'fa';
   return (
     <div className={`spotify-track-row${isCurrent ? ' is-active' : ''}`} onClick={onPlay}>
       {index !== undefined && (
@@ -828,8 +848,8 @@ export function TrackListItem({
             type="button"
             className="spotify-action-btn"
             onClick={onAddToPlaylist}
-            title="افزودن به لیست پخش"
-            aria-label="افزودن به لیست پخش"
+            title={isFa ? 'افزودن به لیست پخش' : 'Add to playlist'}
+            aria-label={isFa ? 'افزودن به لیست پخش' : 'Add to playlist'}
           >
             <Icon name="list-music" size={17} />
           </button>
@@ -839,7 +859,7 @@ export function TrackListItem({
             type="button"
             className={`spotify-action-btn${isFav ? ' is-fav' : ''}`}
             onClick={onToggleFav}
-            title={isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
+            title={isFav ? (isFa ? 'حذف از علاقه‌مندی‌ها' : 'Remove from favorites') : (isFa ? 'افزودن به علاقه‌مندی‌ها' : 'Add to favorites')}
             aria-label="Favorite"
           >
             <Icon name={isFav ? 'heart-filled' : 'heart'} size={17} />
@@ -849,8 +869,8 @@ export function TrackListItem({
           type="button"
           className="spotify-action-btn"
           onClick={onPlay}
-          title={isCurrent && isPlaying ? 'توقف' : 'پخش'}
-          aria-label={isCurrent && isPlaying ? 'توقف' : 'پخش'}
+          title={isCurrent && isPlaying ? (isFa ? 'توقف' : 'Pause') : (isFa ? 'پخش' : 'Play')}
+          aria-label={isCurrent && isPlaying ? (isFa ? 'توقف' : 'Pause') : (isFa ? 'پخش' : 'Play')}
         >
           <Icon name={isCurrent && isPlaying ? 'pause' : 'play'} size={17} />
         </button>

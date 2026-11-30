@@ -78,7 +78,7 @@ export function LibraryPage() {
       setShowCreateModal(false);
       setNewPlaylistName('');
       setNewPlaylistDesc('');
-      notify('لیست پخش با موفقیت ایجاد شد', 'success');
+      notify(isFa ? 'لیست پخش با موفقیت ایجاد شد' : 'Playlist created successfully', 'success');
     },
   });
 
@@ -88,7 +88,7 @@ export function LibraryPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['playlists'] });
       handleBackToPlaylists();
-      notify('لیست پخش حذف شد', 'info');
+      notify(isFa ? 'لیست پخش حذف شد' : 'Playlist deleted', 'info');
     },
   });
 
@@ -98,7 +98,7 @@ export function LibraryPage() {
       api.playlists.addTrack(selectedPlaylistId!, trackId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['playlist', selectedPlaylistId] });
-      notify('آهنگ به لیست پخش اضافه شد', 'success');
+      notify(isFa ? 'آهنگ به لیست پخش اضافه شد' : 'Track added to playlist', 'success');
     },
   });
 
@@ -108,7 +108,7 @@ export function LibraryPage() {
       api.playlists.removeTrack(selectedPlaylistId!, trackId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['playlist', selectedPlaylistId] });
-      notify('آهنگ از لیست پخش حذف شد', 'info');
+      notify(isFa ? 'آهنگ از لیست پخش حذف شد' : 'Track removed from playlist', 'info');
     },
   });
 
@@ -165,7 +165,7 @@ export function LibraryPage() {
             type="button"
             className="btn-danger-outline"
             onClick={() => {
-              if (window.confirm(isFa ? 'آیا از حذف این لیست پخش اطمینان دارید؟' : 'Delete this playlist?')) {
+              if (window.confirm(isFa ? 'آیا از حذف این لیست پخش اطمینان دارید؟' : 'Are you sure you want to delete this playlist?')) {
                 deleteMutation.mutate(playlist.id);
               }
             }}
@@ -183,7 +183,7 @@ export function LibraryPage() {
               style={{ marginTop: 12 }}
               onClick={() => setShowAddSongsModal(true)}
             >
-              {isFa ? '+ افزودن اولین آهنگ' : '+ Add First Song'}
+              {isFa ? '+ افزودن اولین آهنگ' : '+ Add first track'}
             </button>
           </div>
         ) : (
@@ -202,7 +202,7 @@ export function LibraryPage() {
                   type="button"
                   className="btn-remove-track"
                   onClick={() => removeSongMutation.mutate(tr.id)}
-                  title="حذف از لیست"
+                  title={isFa ? 'حذف از لیست' : 'Remove from playlist'}
                 >
                   ✕
                 </button>
@@ -226,7 +226,7 @@ export function LibraryPage() {
                 type="text"
                 value={songSearchQuery}
                 onChange={(e) => setSongSearchQuery(e.target.value)}
-                placeholder="جستجوی نام آهنگ، خواننده یا آلبوم..."
+                placeholder={isFa ? 'جستجوی نام آهنگ، خواننده یا آلبوم...' : 'Search by track, artist, or album...'}
                 className="form-input"
                 style={{
                   paddingLeft: 38,
@@ -279,7 +279,7 @@ export function LibraryPage() {
               if (filtered.length === 0) {
                 return (
                   <div style={{ padding: '24px 0', textAlign: 'center', color: '#94a3b8' }}>
-                    <p style={{ margin: 0, fontSize: 14 }}>هیچ آهنگی مطابق جستجو یافت نشد.</p>
+                    <p style={{ margin: 0, fontSize: 14 }}>{isFa ? 'هیچ آهنگی مطابق جستجو یافت نشد.' : 'No tracks matched your search.'}</p>
                   </div>
                 );
               }
@@ -299,7 +299,7 @@ export function LibraryPage() {
                       className={`btn-add-circle${alreadyIn ? ' is-added' : ''}`}
                       disabled={alreadyIn}
                       onClick={() => addSongMutation.mutate(tr.id)}
-                      title={alreadyIn ? 'قبلاً اضافه شده' : 'افزودن به لیست'}
+                      title={alreadyIn ? (isFa ? 'قبلاً اضافه شده' : 'Already added') : (isFa ? 'افزودن به لیست' : 'Add to playlist')}
                     >
                       {alreadyIn ? '✓' : '+'}
                     </button>
@@ -356,7 +356,7 @@ export function LibraryPage() {
           <p style={{ margin: 0, fontSize: 13, color: '#94a3b8', maxWidth: 320 }}>
             {isFa
               ? 'این بخش منحصراً برای لیست‌های پخش خصوصی شماست. اولین لیست پخش خود را بسازید و آهنگ‌های دلخواهتان را به آن اضافه کنید.'
-              : 'This space is dedicated to your private playlists. Create your first playlist and add your favorite songs.'}
+              : 'This section is exclusively for your private playlists. Create your first playlist and add your favorite tracks to it.'}
           </p>
           <button
             type="button"
@@ -402,7 +402,7 @@ export function LibraryPage() {
             className="form-input"
             value={newPlaylistName}
             onChange={(e) => setNewPlaylistName(e.target.value)}
-            placeholder="مثال: آهنگ‌های آرامش‌بخش"
+            placeholder={isFa ? 'مثال: آهنگ‌های آرامش‌بخش' : 'e.g., Chill Vibes'}
             autoFocus
           />
           <label className="form-label" style={{ marginTop: 12 }}>
@@ -413,7 +413,7 @@ export function LibraryPage() {
             className="form-input"
             value={newPlaylistDesc}
             onChange={(e) => setNewPlaylistDesc(e.target.value)}
-            placeholder="توضیح کوتاه درباره لیست (اختیاری)"
+            placeholder={isFa ? 'توضیح کوتاه درباره لیست (اختیاری)' : 'Short description (optional)'}
           />
           <div className="modal-actions-row">
             <button

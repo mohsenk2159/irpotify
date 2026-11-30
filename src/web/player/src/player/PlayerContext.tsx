@@ -92,7 +92,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const onError = () => {
       setIsBuffering(false);
       setIsPlaying(false);
-      setError('خطا در پخش فایل صوتی');
+      const isFa = typeof document !== 'undefined' ? document.documentElement.lang !== 'en' : true;
+      setError(isFa ? 'خطا در پخش فایل صوتی' : 'Error playing audio file');
     };
 
     audio.addEventListener('timeupdate', onTimeUpdate);
@@ -137,17 +138,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
       // Update MediaSession for hardware / lock screen controls
       if ('mediaSession' in navigator) {
+        const isFa = typeof document !== 'undefined' ? document.documentElement.lang !== 'en' : true;
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.title,
-          artist: track.artist || 'هنرمند ناشناس',
-          album: track.album || 'تک‌آهنگ',
+          artist: track.artist || (isFa ? 'هنرمند ناشناس' : 'Unknown Artist'),
+          album: track.album || (isFa ? 'تک‌آهنگ' : 'Single'),
           artwork: track.artworkUrl
             ? [{ src: track.artworkUrl, sizes: '512x512', type: 'image/jpeg' }]
             : [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
         });
       }
     } catch (err) {
-      setError('خطا در برقراری ارتباط با سرور پخش');
+      const isFa = typeof document !== 'undefined' ? document.documentElement.lang !== 'en' : true;
+      setError(isFa ? 'خطا در برقراری ارتباط با سرور پخش' : 'Failed to connect to streaming server');
       setIsPlaying(false);
     } finally {
       setIsBuffering(false);
